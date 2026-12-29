@@ -10,9 +10,31 @@ on:
     branches:
     - main
 
+  # Pull requests don't test macOS, because GitHub's macOS runners are often
+  # in short supply. This nightly run tests macOS on main, so a macOS break
+  # still shows up within a day.
+  schedule:
+    - cron: '7 9 * * *'
+
+  # Lets a maintainer run this workflow by hand from the Actions tab, on any
+  # branch, for every platform or just one.
+  workflow_dispatch:
+    inputs:
+      os:
+        description: Platforms to test on
+        type: choice
+        default: all
+        options:
+        - all
+        - ubuntu-latest
+        - windows-latest
+        - macos-latest
+
 jobs:
   lint:
     name: Lint and type check
+    # The nightly run is only for macOS; see the test_and_build job.
+    if: github.event_name != 'schedule'
     env:
       CI: true
     runs-on: ${{ matrix.os }}
@@ -57,6 +79,8 @@ jobs:
 
   coverage:
     name: Update test coverage
+    # The nightly run is only for macOS; see the test_and_build job.
+    if: github.event_name != 'schedule'
     env:
       CI: true
     runs-on: ${{ matrix.os }}
@@ -94,13 +118,28 @@ jobs:
 
   test_and_build:
     needs: [coverage, lint]
+    # Also runs when lint and coverage were skipped, as they are nightly.
+    if: ${{ !cancelled() && !failure() }}
     name: Test and build
     env:
       CI: true
     runs-on: ${{ matrix.os }}
+    # GitHub's macOS runners are often in short supply, so pull requests test
+    # only Ubuntu and Windows. Pushes to main test all three, the nightly run
+    # tests macOS only, and a manual run tests the platforms picked for it.
     strategy:
+      # Don't let one platform's failure, or a cancelled macOS run, cancel the
+      # others.
+      fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-latest, macos-latest]
+        os: >-
+          ${{ fromJSON(
+          github.event_name == 'schedule' && '["macos-latest"]'
+          || github.event_name == 'workflow_dispatch' && inputs.os != 'all'
+          && format('["{0}"]', inputs.os)
+          || github.event_name == 'pull_request' && '["windows-latest", "ubuntu-latest"]'
+          || '["windows-latest", "ubuntu-latest", "macos-latest"]'
+          ) }}
         node-version: [24.x]
     steps:
     - uses: actions/checkout@v7
