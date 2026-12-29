@@ -1,0 +1,7 @@
+# Refuse to install on a Node version that package.json's engines rule out.
+engineStrict: true
+
+# These packages work without their install scripts, so don't run them.
+allowBuilds:
+  "@parcel/watcher": false
+  unrs-resolver: false

@@ -77,11 +77,6 @@
         "rollup-plugin-filesize": "^10.0.0",
         "typescript": "^5.9.3"
     },
-    "resolutions": {
-        "nanomatch>kind-of": "^6.0.3",
-        "micromatch>kind-of": "^6.0.3",
-        "is-descriptor>kind-of": "^6.0.3"
-    },
     "scripts": {
         "prepublishOnly": "pnpm clean && pnpm build",
         "clean": "rm -rf dist",
@@ -92,5 +87,5 @@
         "typecheck": "tsc --noEmit --project tsconfig.json",
         "publish:ci": "git diff --stat --exit-code HEAD && pnpm build && changeset publish"
     },
-    "packageManager": "pnpm@10.7.1+sha512.2d92c86b7928dc8284f53494fb4201f983da65f0fb4f0d40baafa5cf628fa31dae3e5968f12466f17df7e97310e30f343a648baea1b9b350685dafafffdf5808"
+    "packageManager": "pnpm@12.31.0+sha512.90cdfee8c65ef9820815252693b0ca14d16bb15283fb5729d82b37dc33c46f69a0dc2539c0cca8a7f737a5a1e20a351d630611ce0809504f824daa7e36f4b9d0"
 }
