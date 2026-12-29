@@ -1,5 +1,11 @@
 # ancesdir
 
+## 8.0.1
+
+### Patch Changes
+
+- b7e7b41: Include an explicit `from` in the `closesdir` search when ancesdir is bundled into the package at that location
+
 ## 8.0.0
 
 ### Major Changes
