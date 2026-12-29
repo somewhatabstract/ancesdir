@@ -192,11 +192,11 @@ importers:
         specifier: ^7.28.5
         version: 7.29.21(supports-color@8.1.1)
       '@babel/eslint-parser':
-        specifier: ^7.28.5
-        version: 7.29.13(@babel/core@7.29.21(supports-color@8.1.1))(eslint@9.39.2(supports-color@8.1.1))
+        specifier: ^8.1.8
+        version: 8.1.8(@babel/core@7.29.21(supports-color@8.1.1))(eslint@9.39.2(supports-color@8.1.1))
       '@babel/eslint-plugin':
         specifier: ^7.27.1
-        version: 7.29.17(@babel/eslint-parser@7.29.13(@babel/core@7.29.21(supports-color@8.1.1))(eslint@9.39.2(supports-color@8.1.1)))(eslint@9.39.2(supports-color@8.1.1))
+        version: 7.29.17(@babel/eslint-parser@8.1.8(@babel/core@7.29.21(supports-color@8.1.1))(eslint@9.39.2(supports-color@8.1.1)))(eslint@9.39.2(supports-color@8.1.1))
       '@babel/preset-env':
         specifier: ^7.28.5
         version: 7.29.14(@babel/core@7.29.21(supports-color@8.1.1))(supports-color@8.1.1)
@@ -343,12 +343,12 @@ packages:
     resolution: {integrity: sha512-WD4kaNmOSQGaxkOK22xRSuTBuiMmzUkyikrdDB7chb6WGJjhK+WGoKDWzZYMP7cq7/NLKLhRILEjkS04CgDSxg==}
     engines: {node: '>=6.9.0'}
 
-  '@babel/eslint-parser@7.29.13':
-    resolution: {integrity: sha512-MURiSTWPmb5VXh3DQYXSgaZSO6+/Cx9ump7lIiVS7iawLGKhsFQScjDuUvVNA4QuPudQeF453Coxrb67wJboSQ==}
-    engines: {node: ^10.13.0 || ^12.13.0 || >=14.0.0}
+  '@babel/eslint-parser@8.1.8':
+    resolution: {integrity: sha512-PZPbPEMsiDYm/7XkqDTZIrwtDc7EI2uy9xM1jGH4WCfvB5wQ8u+2ZTYx+KYkD1e5Ys4k9Qf+SPbhKsifw4kLDQ==}
+    engines: {node: ^22.18.0 || >=24.11.0}
     peerDependencies:
-      '@babel/core': ^7.11.0
-      eslint: ^7.5.0 || ^8.0.0 || ^9.0.0
+      '@babel/core': ^8.0.0
+      eslint: ^9.0.0 || ^10.0.0
 
   '@babel/eslint-plugin@7.29.17':
     resolution: {integrity: sha512-rg7KfJ3IemMZV4o3hjkymgx2MLLTg8iLu/FEr0kvBD0NCCNL6rJP7YxjBCQbecJ+ulgZY0i3jfbIS1LpIJObgA==}
@@ -1374,9 +1374,6 @@ packages:
 
   '@nicolo-ribaudo/chokidar-2@2.1.8-no-fsevents.3':
     resolution: {integrity: sha512-s88O1aVtXftvp5bCPB7WnmXc5IwOZZ7YPuwNPt+GtOOXpPvad1LfbmjYv+qII7zP6RU2QGnqve27dnLycEnyEQ==}
-
-  '@nicolo-ribaudo/eslint-scope-5-internals@5.1.1-v1':
-    resolution: {integrity: sha512-54/JRvkLIzzDWshCWfuhadfrfZVPiElY8Fcgmg1HroEly/EDSszzhBAsarCux+D/kOslTRquNzuyGSmUSTTHGg==}
 
   '@nodelib/fs.scandir@2.1.5':
     resolution: {integrity: sha512-vq24Bq3ym5HEQm2NKCr3yXDwjc7vTsEThRDnkp2DK9p1uqLR+DHurm/NOTo0KG7HYHU7eppKZj3MyqYuMBf62g==}
@@ -2799,17 +2796,13 @@ packages:
     resolution: {integrity: sha512-bt+Sh8CtDmn2OajxvNO+BX7Wn4CIWMpTRm3MaiKPCQcnnlm0CS2mhui6QaoeQugs+3Kj2ESKEEGJUdVafwhiCg==}
     engines: {node: '>=4.0.0'}
 
-  eslint-scope@5.1.1:
-    resolution: {integrity: sha512-2NxwbF/hZ0KpepYN0cNbo+FN6XoK7GaHlQhgx/hIZl6Va0bF45RQOOwhLIy8lQDbuCiadSLCBnH2CFYquit5bw==}
-    engines: {node: '>=8.0.0'}
-
   eslint-scope@8.4.0:
     resolution: {integrity: sha512-sNXOfKCn74rt8RICKMvJS7XKV/Xk9kA7DyJr8mJik3S7Cwgy3qlkkmyS2uQB3jiJg6VNdZd/pDBJu0nvG2NlTg==}
     engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
-  eslint-visitor-keys@2.1.0:
-    resolution: {integrity: sha512-0rSmRBzXgDzIsD6mGdJgevzgezI534Cer5L/vyMX0kHzT/jiB43jRhd9YUlMGYLQy2zprNmoT8qasCGtY+QaKw==}
-    engines: {node: '>=10'}
+  eslint-scope@9.1.3:
+    resolution: {integrity: sha512-2xcpwhZm063GTeitwFjQM9AXfCFCNVJVMbvCmNbFs1H+Q8RTx/VkH3HvfvDmDAvg3xiThSTqZ7XcTMsLsHfitQ==}
+    engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
   eslint-visitor-keys@3.4.3:
     resolution: {integrity: sha512-wpc+LXeiyiisxPlEkUzU6svyS1frIO3Mgxj1fdy7Pm8Ygzguax2N3Fa/D/ag1WqbOprdI+uY6wMUl8/a2G+iag==}
@@ -2849,10 +2842,6 @@ packages:
 
   esrecurse@4.3.0:
     resolution: {integrity: sha512-KmfKL3b6G+RXvP8N1vr3Tq1kL/oCFgn2NYXEtqP8/L3pKapUA4G8cFVaoF3SU323CD4XypR/ffioHmkti6/Tag==}
-    engines: {node: '>=4.0'}
-
-  estraverse@4.3.0:
-    resolution: {integrity: sha512-39nnKffWz8xN1BU/2c79n9nB9HDzo0niYUqx6xyqUnyoAnQyyWpOTdZEeiCch8BBu515t4wp9ZmgVfVhn9EBpw==}
     engines: {node: '>=4.0'}
 
   estraverse@5.3.0:
@@ -4573,6 +4562,10 @@ packages:
     resolution: {integrity: sha512-OljLrQ9SQdOUqTaQxqL5dEfZWrXExyyWsozYlAWFawPVNuD83igl7uJD2RTkNMbniIYgt8l81eCJGIdQF7avLQ==}
     engines: {node: ^14.17.0 || ^16.13.0 || >=18.0.0}
 
+  verkit@0.5.0:
+    resolution: {integrity: sha512-u4J1hr6Y+C/hit34GwL3eIcUf3wngT8TlYUjK7tk0jxydKLAq3sYvifjdTDA6U3KCKRcQCQDGf/srjxfZF3l7g==}
+    engines: {node: '>=18.12.0'}
+
   webpack-virtual-modules@0.6.2:
     resolution: {integrity: sha512-66/V2i5hQanC51vBQKPH4aI8NMAcBW59FVBs+rC7eGHupMyfn34q7rZIE+ETlJ+XTevqfUhVVBgSUNSW2flEUQ==}
 
@@ -4738,17 +4731,17 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@babel/eslint-parser@7.29.13(@babel/core@7.29.21(supports-color@8.1.1))(eslint@9.39.2(supports-color@8.1.1))':
+  '@babel/eslint-parser@8.1.8(@babel/core@7.29.21(supports-color@8.1.1))(eslint@9.39.2(supports-color@8.1.1))':
     dependencies:
       '@babel/core': 7.29.21(supports-color@8.1.1)
-      '@nicolo-ribaudo/eslint-scope-5-internals': 5.1.1-v1
       eslint: 9.39.2(supports-color@8.1.1)
-      eslint-visitor-keys: 2.1.0
-      semver: 6.3.2
+      eslint-scope: 9.1.3
+      eslint-visitor-keys: 5.0.1
+      verkit: 0.5.0
 
-  '@babel/eslint-plugin@7.29.17(@babel/eslint-parser@7.29.13(@babel/core@7.29.21(supports-color@8.1.1))(eslint@9.39.2(supports-color@8.1.1)))(eslint@9.39.2(supports-color@8.1.1))':
+  '@babel/eslint-plugin@7.29.17(@babel/eslint-parser@8.1.8(@babel/core@7.29.21(supports-color@8.1.1))(eslint@9.39.2(supports-color@8.1.1)))(eslint@9.39.2(supports-color@8.1.1))':
     dependencies:
-      '@babel/eslint-parser': 7.29.13(@babel/core@7.29.21(supports-color@8.1.1))(eslint@9.39.2(supports-color@8.1.1))
+      '@babel/eslint-parser': 8.1.8(@babel/core@7.29.21(supports-color@8.1.1))(eslint@9.39.2(supports-color@8.1.1))
       eslint: 9.39.2(supports-color@8.1.1)
       eslint-rule-composer: 0.3.0
 
@@ -6109,10 +6102,6 @@ snapshots:
 
   '@nicolo-ribaudo/chokidar-2@2.1.8-no-fsevents.3':
     optional: true
-
-  '@nicolo-ribaudo/eslint-scope-5-internals@5.1.1-v1':
-    dependencies:
-      eslint-scope: 5.1.1
 
   '@nodelib/fs.scandir@2.1.5':
     dependencies:
@@ -7668,17 +7657,15 @@ snapshots:
 
   eslint-rule-composer@0.3.0: {}
 
-  eslint-scope@5.1.1:
-    dependencies:
-      esrecurse: 4.3.0
-      estraverse: 4.3.0
-
   eslint-scope@8.4.0:
     dependencies:
       esrecurse: 4.3.0
       estraverse: 5.3.0
 
-  eslint-visitor-keys@2.1.0: {}
+  eslint-scope@9.1.3:
+    dependencies:
+      '@types/estree': 1.0.11
+      estraverse: 5.3.0
 
   eslint-visitor-keys@3.4.3: {}
 
@@ -7740,8 +7727,6 @@ snapshots:
   esrecurse@4.3.0:
     dependencies:
       estraverse: 5.3.0
-
-  estraverse@4.3.0: {}
 
   estraverse@5.3.0: {}
 
@@ -9867,6 +9852,8 @@ snapshots:
       spdx-expression-parse: 3.0.1
 
   validate-npm-package-name@5.0.1: {}
+
+  verkit@0.5.0: {}
 
   webpack-virtual-modules@0.6.2: {}
 
