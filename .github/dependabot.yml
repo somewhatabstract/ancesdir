@@ -8,6 +8,12 @@ updates:
     time: "09:00"
     timezone: America/Chicago
   open-pull-requests-limit: 10
+  # Wait before proposing a new version. Malicious releases are usually
+  # caught and pulled within days, so this keeps them from being merged
+  # (Dependabot PRs auto-merge). It applies to version updates.
+  cooldown:
+    default-days: 7
+    semver-major-days: 14
   reviewers:
   - somewhatabstract
 
@@ -19,5 +25,17 @@ updates:
     time: "09:00"
     timezone: America/Chicago
   open-pull-requests-limit: 10
+  # Wait before proposing a new version. Malicious releases are usually
+  # caught and pulled within days, so this keeps them from being merged
+  # (Dependabot PRs auto-merge). It applies to version updates.
+  cooldown:
+    default-days: 7
+    # semver-major-days isn't supported for GitHub Actions.
+  # Every CodeQL step in a workflow must run the same version, so its
+  # actions are updated together in one pull request.
+  groups:
+    codeql-action:
+      patterns:
+      - "github/codeql-action/*"
   reviewers:
   - somewhatabstract
