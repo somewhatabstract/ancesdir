@@ -48,7 +48,7 @@
         "@codecov/rollup-plugin": "^2.0.1",
         "@eslint/compat": "^2.0.1",
         "@eslint/eslintrc": "^3.3.1",
-        "@eslint/js": "^9.24.0",
+        "@eslint/js": "^10.0.1",
         "@khanacademy/eslint-config": "^5.2.1",
         "@khanacademy/eslint-plugin": "^3.1.2",
         "@rollup/plugin-babel": "^7.0.0",
