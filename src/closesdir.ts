@@ -2,7 +2,6 @@ import path from "node:path";
 import {findMarker} from "./find-marker";
 import {normalizeOptions} from "./normalize-options";
 import {ClosesdirFn, Options} from "./types";
-import {defaultFrom} from "./defaults";
 
 /**
  * Find the closest directory containing a specific marker file.
@@ -18,8 +17,13 @@ export const closesdir: ClosesdirFn = (
 ): string => {
     const normalizedOptions = normalizeOptions(fromOrOptions, maybeMarker);
 
-    if (normalizedOptions.from === defaultFrom()) {
-        // If no 'from' is provided, use the parent of the defaultFrom folder
+    // We check what the caller gave us, not the normalized value. When ancesdir
+    // is bundled into another package, the default `from` is that package's
+    // root, which a caller can also provide explicitly.
+    const providedFrom =
+        typeof fromOrOptions === "string" ? fromOrOptions : fromOrOptions?.from;
+    if (providedFrom == null) {
+        // If no 'from' is provided, use the parent of the default folder
         normalizedOptions.from = path.dirname(normalizedOptions.from);
     }
 
