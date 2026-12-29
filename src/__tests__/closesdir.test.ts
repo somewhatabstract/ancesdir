@@ -51,29 +51,65 @@ describe("closesdir", () => {
         });
     });
 
-    it("should call findMarker with the parent of the default folder if the from would be the default folder", () => {
-        // Arrange
-        jest.spyOn(Defaults, "defaultFrom").mockReturnValue(
-            "/default/parent/path",
-        );
-        const spyFindMarker = jest.spyOn(FindMarker, "findMarker");
-        jest.spyOn(NormalizeOptions, "normalizeOptions").mockReturnValue({
-            from: "/default/parent/path",
-            marker: "marker",
-            includeFrom: true,
-            force: true,
-        });
+    it.each`
+        args
+        ${[]}
+        ${[undefined, "marker"]}
+        ${[{marker: "marker"}]}
+    `(
+        "should start from the parent of the default folder when called without a from, as with $args",
+        ({args}) => {
+            // Arrange
+            const spyFindMarker = jest.spyOn(FindMarker, "findMarker");
+            jest.spyOn(NormalizeOptions, "normalizeOptions").mockReturnValue({
+                from: "/default/parent/path",
+                marker: "marker",
+                includeFrom: false,
+                force: false,
+            });
 
-        // Act
-        closesdir();
+            // Act
+            closesdir(...args);
 
-        // Assert
-        expect(spyFindMarker).toHaveBeenCalledWith(
-            expect.objectContaining({
-                from: "/default/parent",
-            }),
-        );
-    });
+            // Assert
+            expect(spyFindMarker).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    from: "/default/parent",
+                }),
+            );
+        },
+    );
+
+    it.each`
+        args
+        ${["/default/parent/path", "marker"]}
+        ${[{from: "/default/parent/path", marker: "marker"}]}
+    `(
+        "should start from the given folder even if it is the default folder when called with $args",
+        ({args}) => {
+            // Arrange
+            jest.spyOn(Defaults, "defaultFrom").mockReturnValue(
+                "/default/parent/path",
+            );
+            const spyFindMarker = jest.spyOn(FindMarker, "findMarker");
+            jest.spyOn(NormalizeOptions, "normalizeOptions").mockReturnValue({
+                from: "/default/parent/path",
+                marker: "marker",
+                includeFrom: false,
+                force: false,
+            });
+
+            // Act
+            closesdir(...args);
+
+            // Assert
+            expect(spyFindMarker).toHaveBeenCalledWith(
+                expect.objectContaining({
+                    from: "/default/parent/path",
+                }),
+            );
+        },
+    );
 
     it("should return the result of findMarker", () => {
         // Arrange
