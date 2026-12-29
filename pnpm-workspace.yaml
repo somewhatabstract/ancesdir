@@ -5,3 +5,8 @@ engineStrict: true
 allowBuilds:
   "@parcel/watcher": false
   unrs-resolver: false
+
+# Never publish without provenance. pnpm ignores `publishConfig.provenance` in
+# package.json, and otherwise publishes unsigned if npm can't tell it that the
+# package is public.
+provenance: true
