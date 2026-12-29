@@ -81,11 +81,14 @@ jobs:
           fi
 
       # A token from our release bot, a GitHub App, that expires within an hour.
-      # We use this rather than the GITHUB_TOKEN so that the release PR and the
-      # tags we push trigger our other actions.
+      # We use this rather than the GITHUB_TOKEN so that the release PR triggers
+      # our other actions.
+      #
+      # This is pinned to a commit because it's given the app's private key,
+      # which doesn't expire.
       - name: Create release bot token
         id: release-bot-token
-        uses: actions/create-github-app-token@v3
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           client-id: ${{ secrets.RELEASE_BOT_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
