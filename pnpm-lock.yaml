@@ -24,7 +24,7 @@ importers:
         version: 7.29.13(@babel/core@7.29.13)(eslint@9.39.2)
       '@babel/eslint-plugin':
         specifier: ^7.27.1
-        version: 7.29.7(@babel/eslint-parser@7.29.13(@babel/core@7.29.13)(eslint@9.39.2))(eslint@9.39.2)
+        version: 7.29.17(@babel/eslint-parser@7.29.13(@babel/core@7.29.13)(eslint@9.39.2))(eslint@9.39.2)
       '@babel/preset-env':
         specifier: ^7.28.5
         version: 7.29.14(@babel/core@7.29.13)
@@ -174,8 +174,8 @@ packages:
       '@babel/core': ^7.11.0
       eslint: ^7.5.0 || ^8.0.0 || ^9.0.0
 
-  '@babel/eslint-plugin@7.29.7':
-    resolution: {integrity: sha512-9qag/N0IHYLNf0nCNvHctNGBpoY4Idr7JkPeYUf2p5J9UpvHpd+Xx6VGjHDhJKmueVBa4/cq6MPl3uxj6/8knw==}
+  '@babel/eslint-plugin@7.29.17':
+    resolution: {integrity: sha512-rg7KfJ3IemMZV4o3hjkymgx2MLLTg8iLu/FEr0kvBD0NCCNL6rJP7YxjBCQbecJ+ulgZY0i3jfbIS1LpIJObgA==}
     engines: {node: ^10.13.0 || ^12.13.0 || >=14.0.0}
     peerDependencies:
       '@babel/eslint-parser': ^7.11.0
@@ -2781,6 +2781,7 @@ packages:
   glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   glob@7.2.3:
     resolution: {integrity: sha512-nFR0zLpU2YCaRxwoCJvL6UvCH2JFyFVIvwTLsIf21AuHlMskA1hhTdk+LlYJtOlYt9v6dvszD2BGRqBL+iQK9Q==}
@@ -4511,7 +4512,7 @@ snapshots:
       eslint-visitor-keys: 2.1.0
       semver: 6.3.2
 
-  '@babel/eslint-plugin@7.29.7(@babel/eslint-parser@7.29.13(@babel/core@7.29.13)(eslint@9.39.2))(eslint@9.39.2)':
+  '@babel/eslint-plugin@7.29.17(@babel/eslint-parser@7.29.13(@babel/core@7.29.13)(eslint@9.39.2))(eslint@9.39.2)':
     dependencies:
       '@babel/eslint-parser': 7.29.13(@babel/core@7.29.13)(eslint@9.39.2)
       eslint: 9.39.2
