@@ -56,7 +56,7 @@ Outputs the absolute path of the first parent directory to `__dirname` that cont
 ```typescript
 import {ancesdir} from "ancesdir";
 
-console.log(ancesdir(__dirname, ".mymarkerfile");
+console.log(ancesdir(__dirname, ".mymarkerfile"));
 ```
 
 Outputs the absolute path of the first parent directory that contains a file or directory called `.mymarkerfile`.
@@ -71,7 +71,7 @@ it starts the search in the starting directory, rather than its parent.
 #### Default
 
 ```typescript
-import {closesdir} from "closesdir";
+import {closesdir} from "ancesdir";
 
 console.log(closesdir());
 ```
@@ -81,7 +81,7 @@ Outputs the absolute path of the first parent directory to the `ancesdir` packag
 #### From Specific Location
 
 ```typescript
-import {closesdir} from "closesdir";
+import {closesdir} from "ancesdir";
 
 console.log(closesdir(__dirname));
 ```
@@ -91,9 +91,9 @@ Outputs the absolute path of the first directory that contains `package.json`, s
 #### Custom Target From Specific Location
 
 ```typescript
-import {closesdir} from "closesdir";
+import {closesdir} from "ancesdir";
 
-console.log(closesdir(__dirname, ".mymarkerfile");
+console.log(closesdir(__dirname, ".mymarkerfile"));
 ```
 
 Outputs the absolute path of the first directory that contains a file or directory called `.mymarkerfile`, starting with `__dirname` and then moving up the directory tree.
@@ -164,7 +164,7 @@ ancesdir({force: true});
 ```
 
 ```typescript
-import {closesdir} from "closesdir";
+import {closesdir} from "ancesdir";
 
 closesdir({force: true});
 ```
